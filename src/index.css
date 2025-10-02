@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Natural Green Theme - ألوان خضراء طبيعية */
+    --background: 0 0% 100%;
+    --foreground: 142 70% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 142 70% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 142 70% 15%;
+
+    /* Primary: Green - الأخضر الفاتح للشعار */
+    --primary: 142 76% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 142 70% 60%;
+    --primary-dark: 142 80% 30%;
+
+    /* Secondary: Warm Amber - كهرماني دافئ */
+    --secondary: 43 96% 56%;
+    --secondary-foreground: 142 70% 15%;
+    --secondary-light: 45 100% 70%;
+
+    /* Muted: Soft Sage - أخضر باهت */
+    --muted: 142 30% 96%;
+    --muted-foreground: 142 20% 45%;
+
+    /* Accent: Golden - ذهبي */
+    --accent: 38 92% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 142 30% 90%;
+    --input: 142 30% 90%;
+    --ring: 142 76% 45%;
+
+    --radius: 0.75rem;
+
+    /* Custom Design Tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(142, 76%, 45%), hsl(142, 70%, 60%));
+    --gradient-secondary: linear-gradient(135deg, hsl(43, 96%, 56%), hsl(38, 92%, 50%));
+    --gradient-hero: linear-gradient(135deg, hsl(142, 80%, 30%), hsl(142, 76%, 45%), hsl(142, 70%, 60%));
+    --gradient-subtle: linear-gradient(180deg, hsl(142, 30%, 98%), hsl(0, 0%, 100%));
+    
+    --shadow-soft: 0 4px 6px -1px hsl(142 76% 45% / 0.1), 0 2px 4px -2px hsl(142 76% 45% / 0.1);
+    --shadow-medium: 0 10px 15px -3px hsl(142 76% 45% / 0.15), 0 4px 6px -4px hsl(142 76% 45% / 0.1);
+    --shadow-large: 0 20px 25px -5px hsl(142 76% 45% / 0.2), 0 8px 10px -6px hsl(142 76% 45% / 0.1);
+    --shadow-glow: 0 0 30px hsl(142 70% 60% / 0.3);
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 142 70% 8%;
+    --foreground: 142 30% 95%;
+
+    --card: 142 60% 10%;
+    --card-foreground: 142 30% 95%;
+
+    --popover: 142 60% 10%;
+    --popover-foreground: 142 30% 95%;
+
+    --primary: 142 70% 60%;
+    --primary-foreground: 142 70% 15%;
+    --primary-light: 142 70% 70%;
+    --primary-dark: 142 76% 45%;
+
+    --secondary: 43 96% 56%;
+    --secondary-foreground: 142 70% 15%;
+    --secondary-light: 45 100% 70%;
+
+    --muted: 142 50% 15%;
+    --muted-foreground: 142 30% 65%;
+
+    --accent: 38 92% 50%;
+    --accent-foreground: 142 70% 15%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 142 30% 95%;
+
+    --border: 142 50% 20%;
+    --input: 142 50% 20%;
+    --ring: 142 70% 60%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(142, 76%, 45%), hsl(142, 70%, 60%));
+    --gradient-secondary: linear-gradient(135deg, hsl(43, 96%, 56%), hsl(38, 92%, 50%));
+    --gradient-hero: linear-gradient(135deg, hsl(142, 80%, 25%), hsl(142, 76%, 40%), hsl(142, 70%, 55%));
+    --gradient-subtle: linear-gradient(180deg, hsl(142, 60%, 12%), hsl(142, 70%, 8%));
+    
+    --shadow-soft: 0 4px 6px -1px hsl(0 0% 0% / 0.3);
+    --shadow-medium: 0 10px 15px -3px hsl(0 0% 0% / 0.4);
+    --shadow-large: 0 20px 25px -5px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 30px hsl(142 70% 60% / 0.4);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-medium {
+    box-shadow: var(--shadow-medium);
+  }
+
+  .shadow-large {
+    box-shadow: var(--shadow-large);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+
+  .animate-gentle-float {
+    animation: gentle-float 3s ease-in-out infinite;
+  }
+
+  .animate-slide-in {
+    animation: slide-in 0.3s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.2s ease-out;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2s ease-in-out infinite;
+  }
+}
+
+@layer components {
+  .hover-lift {
+    @apply transition-smooth;
+  }
+
+  .hover-lift:hover {
+    @apply -translate-y-1 shadow-medium;
+  }
+
+  .btn-glow {
+    @apply shadow-glow transition-smooth;
+  }
+
+  .btn-glow:hover {
+    @apply scale-105;
+  }
+
+  .glass-effect {
+    @apply bg-white/80 backdrop-blur-md border border-white/20;
+  }
+
+  .card-natural {
+    @apply bg-card rounded-xl shadow-soft border border-border hover-lift;
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
