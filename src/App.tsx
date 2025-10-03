@@ -5,15 +5,15 @@ import { Footer } from './components/common/Footer';
 import { Notification } from './components/common/Notification';
 import HomePage from './pages/HomePage';
 import ProductsPage from './pages/ProductsPage';
-import ProductDetailsPage from './pages/ProductDetailsPage';
 import CartPage from './pages/CartPage';
 import OffersPage from './pages/OffersPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import WishlistPage from './pages/WishlistPage';
+import { ProductDetailsModal } from './pages/ProductDetailsModal';
 
 function AppContent() {
-  const { state } = useApp();
+  const { state, dispatch } = useApp(); // أضف dispatch هنا
 
   useEffect(() => {
     document.title = `Kavoral - ${getCurrentPageTitle(state.currentPage)}`;
@@ -40,7 +40,16 @@ function AppContent() {
       case 'products':
         return <ProductsPage />;
       case 'product-details':
-        return <ProductDetailsPage />;
+        return state.selectedProduct ? (
+          <ProductDetailsModal 
+            product={state.selectedProduct}
+            isOpen={true}
+            onClose={() => {
+              dispatch({ type: 'SET_SELECTED_PRODUCT', payload: null });
+              dispatch({ type: 'SET_PAGE', payload: 'products' });
+            }}
+          />
+        ) : <ProductsPage />;
       case 'cart':
         return <CartPage />;
       case 'offers':

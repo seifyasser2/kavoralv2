@@ -149,21 +149,39 @@ export default function CartPage() {
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=${encodedMessage}`;
     
-    // فتح الواتساب
-    window.open(whatsappUrl, '_blank');
+    // فتح الواتساب في تاب جديد
+    const whatsappWindow = window.open(whatsappUrl, '_blank');
     
-    // تفريغ السلة وإظهار رسالة نجاح
-    setTimeout(() => {
-      dispatch({ type: 'CLEAR_CART' });
+    // التحقق من فتح النافذة
+    if (whatsappWindow) {
+      // تفريغ السلة بعد التأكد من فتح الواتساب
+      setTimeout(() => {
+        dispatch({ type: 'CLEAR_CART' });
+        dispatch({
+          type: 'ADD_NOTIFICATION',
+          payload: {
+            id: Date.now().toString(),
+            type: 'success',
+            message: 'تم إرسال طلبك بنجاح! سيتم التواصل معك قريباً'
+          }
+        });
+      }, 1000);
+    } else {
+      // في حالة منع النافذة المنبثقة
       dispatch({
         type: 'ADD_NOTIFICATION',
         payload: {
           id: Date.now().toString(),
-          type: 'success',
-          message: 'تم إرسال طلبك بنجاح! سيتم التواصل معك قريباً'
+          type: 'error',
+          message: 'لم نتمكن من فتح واتساب. يرجى السماح بالنوافذ المنبثقة أو نسخ الرابط'
         }
       });
-    }, 1000);
+      
+      // نسخ الرابط للحافظة كبديل
+      navigator.clipboard.writeText(whatsappUrl).then(() => {
+        alert('تم نسخ رابط الواتساب! الصقه في المتصفح للمتابعة');
+      });
+    }
   };
 
   if (state.cart.length === 0) {
@@ -228,8 +246,16 @@ export default function CartPage() {
                   
                   <div className="flex gap-4">
                     {/* صورة المنتج */}
-                    <div className="gradient-subtle rounded-lg p-4 flex-shrink-0">
-                      <div className="text-5xl">{item.image}</div>
+                    <div className="gradient-subtle rounded-lg p-4 flex-shrink-0 w-24 h-24 flex items-center justify-center overflow-hidden">
+                      {item.image && item.image.startsWith('http') ? (
+                        <img 
+                          src={item.image}
+                          alt={item.name}
+                          className="w-full h-full object-cover rounded"
+                        />
+                      ) : (
+                        <div className="text-5xl">{item.image || '📦'}</div>
+                      )}
                     </div>
 
                     {/* تفاصيل المنتج */}

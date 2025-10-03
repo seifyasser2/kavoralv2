@@ -28,11 +28,9 @@ export default function HomePage() {
               <img 
                 src={logo}
                 alt={SITE_CONFIG.name}
-                className="w-28 h-28 rounded-full shadow-large animate-gentle-float"
+                className="w-28 h-28 animate-gentle-float"
               />
-              <div className="absolute -top-2 -right-2 w-12 h-12 bg-secondary rounded-full flex items-center justify-center animate-pulse-soft">
-                <Sparkles className="w-6 h-6 text-white" />
-              </div>
+       
             </div>
           </div>
           
@@ -72,7 +70,7 @@ export default function HomePage() {
             </div>
             <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-full px-6 py-3 hover-lift">
               <Truck className="w-6 h-6" />
-              <span className="font-medium">شحن مجاني +300 ج</span>
+              <span className="font-medium">شحن مجاني فوق {SITE_CONFIG.shipping.freeShippingThreshold} ج</span>
             </div>
             <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-full px-6 py-3 hover-lift">
               <Award className="w-6 h-6" />
@@ -96,18 +94,18 @@ export default function HomePage() {
               { 
                 icon: Truck, 
                 title: 'توصيل سريع', 
-                desc: 'شحن مجاني فوق 300 جنيه',
+                desc: `شحن مجاني فوق ${SITE_CONFIG.shipping.freeShippingThreshold} جنيه`,
                 color: 'secondary'
               },
               { 
                 icon: Award, 
-                title: '5 سنوات خبرة', 
+                title: SITE_CONFIG.company.experience, 
                 desc: 'الريادة في مجالنا',
                 color: 'accent'
               },
               { 
                 icon: Heart, 
-                title: '+5000 عميل', 
+                title: `${SITE_CONFIG.company.customersCount} عميل`, 
                 desc: 'ثقة ورضا العملاء',
                 color: 'primary'
               },
@@ -208,7 +206,7 @@ export default function HomePage() {
                 {
                   icon: '🚚',
                   title: 'توصيل سريع',
-                  desc: 'نوصل لجميع المحافظات في 2-3 أيام عمل'
+                  desc: `نوصل لجميع المحافظات في ${SITE_CONFIG.shipping.estimatedDelivery}`
                 },
                 {
                   icon: '💚',
@@ -218,7 +216,7 @@ export default function HomePage() {
                 {
                   icon: '⭐',
                   title: 'تقييمات ممتازة',
-                  desc: 'معدل رضا {SITE_CONFIG.company.satisfactionRate} من عملائنا'
+                  desc: `معدل رضا ${SITE_CONFIG.company.satisfactionRate} من عملائنا`
                 },
                 {
                   icon: '🔒',

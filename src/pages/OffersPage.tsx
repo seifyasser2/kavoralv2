@@ -141,7 +141,17 @@ export default function OffersPage() {
                     <div className="space-y-2">
                       {bundleProducts.map(product => (
                         <div key={product!.id} className="flex items-center gap-3 bg-background/50 rounded-lg p-2">
-                          <span className="text-3xl">{product!.image}</span>
+                          <div className="w-12 h-12 flex-shrink-0 flex items-center justify-center overflow-hidden rounded">
+                            {product!.image.startsWith('http') ? (
+                              <img 
+                                src={product!.image}
+                                alt={product!.name}
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <span className="text-3xl">{product!.image}</span>
+                            )}
+                          </div>
                           <div className="flex-1">
                             <span className="text-sm font-medium text-foreground">{product!.name}</span>
                             <p className="text-xs text-muted-foreground">{product!.size}</p>

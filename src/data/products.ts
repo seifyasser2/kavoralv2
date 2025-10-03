@@ -1,7 +1,7 @@
 import { BOTTLE_SIZES } from './config';
 
 // خصم عام على جميع المنتجات (يمكن تعديله)
-export const GLOBAL_DISCOUNT = 50;
+export const GLOBAL_DISCOUNT = 45;
 
 export interface Product {
   id: number;
@@ -46,7 +46,7 @@ const rawProducts = [
     name: 'زيت جوز الهند الطبيعي',
     slug: 'coconut-oil',
     originalPrice: 200,
-    discountPercentage: 0,
+    discountPercentage: 40,
     size: BOTTLE_SIZES.medium,
     image: 'https://images.unsplash.com/photo-1599888728939-03df77d08763?w=400&h=400&fit=crop',
     categories: ['hair', 'skin'],
@@ -73,7 +73,7 @@ const rawProducts = [
     name: 'زيت اللوز الحلو الطبيعي',
     slug: 'almond-oil',
     originalPrice: 240,
-    discountPercentage: 0,
+    discountPercentage: 40,
     size: BOTTLE_SIZES.medium,
     image: 'https://images.unsplash.com/photo-1508747703725-719777637510?w=400&h=400&fit=crop',
     categories: ['skin', 'anti-aging'],
@@ -100,7 +100,7 @@ const rawProducts = [
     name: 'زيت الجوجوبا النقي',
     slug: 'jojoba-oil',
     originalPrice: 260,
-    discountPercentage: 0,
+    discountPercentage: 40,
     size: BOTTLE_SIZES.medium,
     image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=400&h=400&fit=crop',
     categories: ['hair', 'skin'],
@@ -127,7 +127,7 @@ const rawProducts = [
     name: 'زيت الأرغان المغربي',
     slug: 'argan-oil',
     originalPrice: 300,
-    discountPercentage: 0,
+    discountPercentage: 40,
     size: BOTTLE_SIZES.small,
     image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=400&fit=crop',
     categories: ['hair', 'anti-aging'],
@@ -181,7 +181,7 @@ const rawProducts = [
     name: 'زيت الزيتون البكر',
     slug: 'olive-oil',
     originalPrice: 180,
-    discountPercentage: 0,
+    discountPercentage:52,
     size: BOTTLE_SIZES.extraLarge,
     image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&h=400&fit=crop',
     categories: ['hair', 'skin'],
@@ -203,6 +203,7 @@ const rawProducts = [
     reviews: 98,
     soldCount: 290
   },
+  
 ];
 
 // حساب السعر النهائي لكل منتج
